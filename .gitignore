@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Dataset (torchvision downloads it again)
+data/
+
+# Checkpoints: large files. runs/ itself is NOT ignored, so log.jsonl,
+# config.json, summary.json, compare_*.md and *.png get committed for the report.
+*.pt
+*.pth
+checkpoints/
+
+# Console logs from run_all.sh
+*.log
+nohup.out
+
+# OS
+.DS_Store
