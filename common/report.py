@@ -20,6 +20,11 @@ def load(run):
     d = os.path.join(RUNS, run)
     cfg = json.load(open(os.path.join(d, "config.json")))
     log = [json.loads(l) for l in open(os.path.join(d, "log.jsonl")) if l.strip()]
+    # Runs from the first version of train.py (ViT only) have no "model" / "params_M" in config.json.
+    cfg.setdefault("model", "vit")
+    if "params_M" not in cfg:
+        summary = os.path.join(d, "summary.json")
+        cfg["params_M"] = json.load(open(summary))["params_M"] if os.path.exists(summary) else float("nan")
     return cfg, log
 
 
