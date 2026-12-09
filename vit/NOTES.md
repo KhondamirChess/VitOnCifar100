@@ -5,7 +5,7 @@
 | item | value |
 |---|---|
 | data | CIFAR-100, 50k train / 10k test, 32x32 (no upscaling) |
-| model | ViT from scratch (`vit.py`): patch 4 → 8x8 = 64 tokens + [CLS], D=384, depth 7, 6 heads, MLP 1536, ~12.5M params |
+| model | ViT from scratch (`vit/model.py`): patch 4 → 8x8 = 64 tokens + [CLS], D=384, depth 7, 6 heads, MLP 1536, ~12.5M params |
 | training | 200 epochs, batch 256, AdamW lr 1e-3, wd 0.05, 10-epoch warmup + cosine, grad clip 1.0, bf16 AMP |
 | regularisation | random crop + flip + RandAugment(2,9), label smoothing 0.1, stochastic depth 0.1 |
 | metric | top-1 test accuracy at the **final** epoch (best epoch shown too, but not used for conclusions) |
@@ -41,7 +41,7 @@ Note: no pretraining. The paper's numbers (CIFAR-100 ≈ 94.5%) come from JFT-30
 
 ## 2. Results (fill in after training)
 
-Paste `runs/compare_baseline_vs_no_pos.md` here and add `runs/compare_baseline_vs_no_pos.png`.
+Paste `runs/vit/compare_baseline_vs_no_pos.md` here and add `runs/vit/compare_baseline_vs_no_pos.png`.
 
 | run | changed | final test acc | Δ vs baseline | prediction | matches? |
 |---|---|---|---|---|---|
@@ -81,3 +81,4 @@ Paste `runs/compare_baseline_vs_no_pos.md` here and add `runs/compare_baseline_v
 ## 4. Daily log (one line per day)
 
 - 2026-12-08: wrote ViT from scratch (`vit.py`), training (`train.py`) and analysis (`analyze.py`); wrote predictions (section 1).
+- 2026-12-09: split the project into `vit/`, `resnet/`, `common/` (shared data + training loop = same budget), `compare/` (ViT vs. ResNet report).
