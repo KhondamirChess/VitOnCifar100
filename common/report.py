@@ -68,8 +68,8 @@ def table(runs, path, check_keys=()):
     base_final = base_log[-1]["test_acc"]
     warnings = []
     lines = ["| run | model | params (M) | fwd MFLOPs/img | changed vs. " + names[0] +
-             " | final test acc | best test acc | final train acc | Δ final | train time (h) | img/s |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             " | final test acc | best test acc | final train acc | Δ final | ep→50% | ep→60% | train time (h) | img/s |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for n in names:
         cfg, log = runs[n]
         diff = {k: cfg[k] for k in cfg if k not in IGNORE and cfg[k] != base_cfg.get(k)}
@@ -83,10 +83,11 @@ def table(runs, path, check_keys=()):
         last = log[-1]
         hours = sum(r["epoch_time"] for r in log) / 3600
         ips = sum(r.get("img_per_s", 0) for r in log) / len(log)
+        reach = [next((r["epoch"] for r in log if r["test_acc"] >= t), "-") for t in (50, 60)]
         mf = f"{cfg['mflops']:.0f}" if cfg.get("mflops") else "-"
         lines.append(f"| {n} | {model_name(cfg)} | {cfg['params_M']:.2f} | {mf} | {diff or '-'} | "
                      f"{last['test_acc']:.2f} | {max(r['test_acc'] for r in log):.2f} | "
-                     f"{last['train_acc']:.2f} | {last['test_acc'] - base_final:+.2f} | {hours:.2f} | {ips:.0f} |")
+                     f"{last['train_acc']:.2f} | {last['test_acc'] - base_final:+.2f} | {reach[0]} | {reach[1]} | {hours:.2f} | {ips:.0f} |")
     md = "\n".join(lines)
     md += "\n\nOne seed per run: treat |Δ| <= ~1%p as no difference.\n"
     gpus = sorted({runs[n][0].get("gpu", "?") for n in names})

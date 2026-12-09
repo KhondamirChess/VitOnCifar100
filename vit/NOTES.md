@@ -45,7 +45,7 @@ Paste `runs/vit/compare_baseline_vs_no_pos.md` here and add `runs/vit/compare_ba
 
 | run | changed | final test acc | Δ vs baseline | prediction | matches? |
 |---|---|---|---|---|---|
-| baseline | – |  | – | ~65% |  |
+| baseline | – | 65.21 | – | ~65% | yes |
 | no_pos | pos-emb: none |  |  | −2…−6%p |  |
 | pos2d | pos-emb: 2D |  |  | ±1%p |  |
 | patch8 | patch 8 |  |  | −5…−10%p |  |
